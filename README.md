@@ -8,7 +8,7 @@ Play your soundtrack and set an image or muted looping video as the backdrop for
 | --- | --- |
 | Soundtrack | ACE Music, Suno |
 | Still backdrop | Nano Banana, GPT Image, Seedream, Flux |
-| Animated backdrop | Seedance, Kling, Veo, Hailuo |
+| Animated backdrop | Seedance, Kling, Veo, Hailuo, HappyHorse, Wan |
 
 ## Install
 
@@ -33,5 +33,15 @@ The extension adds **Ace Data Cloud** to the host's **Chat Completion Source** l
 4. To check a pending task, load it again. Changing chats stops playback, removes the temporary backdrop and clears the form.
 
 The browser sends the token and task ID directly to the selected service's task lookup endpoint. It loads media from the HTTPS links returned by the service. Media lookup tokens stay in the current page and clear when you change services or chats. The scene panel only retrieves existing tasks. SillyTavern separately manages the chat provider key and chat history. Links may expire, and image tasks using base64 output need a URL result for playback.
+
+## Build individual service extensions
+
+Build installable Git repository roots for services that already support scene task lookup. Each root contains one service, its own drawer and artwork, and a separate manifest. For example, build the ACE Music, Suno, GPT Image and Veo extensions with:
+
+```bash
+node scripts/build-product-extensions.mjs /tmp/sillytavern-product-extensions acemusic suno openai veo
+```
+
+Use a new output directory. Omit the service arguments to build all twelve packages listed above. To submit a package to the [SillyTavern content directory](https://github.com/SillyTavern/SillyTavern-Content#extension-submissions), host its files at the root of a Git repository named after the output folder. The index uses that name as the extension ID. Each package starts with a blank token and task ID. The combined scene panel and chat provider continue to use the main repository's install URL.
 
 [Support and issues](https://github.com/AceDataCloud/SillyTavernAceMusic/issues)
