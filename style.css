@@ -5,7 +5,7 @@
     pointer-events: none;
 }
 
-#ace-music-scene .ace-media-icon {
+.ace-media-drawer .ace-media-icon {
     width: 24px;
     height: 24px;
     vertical-align: middle;

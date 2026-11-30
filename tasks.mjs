@@ -1,15 +1,4 @@
-export const services = new Map([
-    ['acemusic', { name: 'ACE Music', kind: 'audio', field: 'audio_url' }],
-    ['suno', { name: 'Suno', kind: 'audio', field: 'audio_url' }],
-    ['nano-banana', { name: 'Nano Banana', kind: 'image', field: 'image_url' }],
-    ['openai', { name: 'GPT Image', kind: 'image', field: 'url' }],
-    ['seedream', { name: 'Seedream', kind: 'image', field: 'image_url' }],
-    ['flux', { name: 'Flux', kind: 'image', field: 'image_url' }],
-    ['seedance', { name: 'Seedance', kind: 'video', field: 'video_url' }],
-    ['kling', { name: 'Kling', kind: 'video', field: 'video_url' }],
-    ['veo', { name: 'Veo', kind: 'video', field: 'video_url' }],
-    ['hailuo', { name: 'Hailuo', kind: 'video', field: 'video_url' }],
-]);
+import { services } from './services.mjs';
 
 export async function retrieveTask(taskId, token, signal, service = 'acemusic') {
     const spec = services.get(service);
@@ -32,7 +21,7 @@ export async function retrieveTask(taskId, token, signal, service = 'acemusic') 
     }
     let rows = Array.isArray(result?.data) ? result.data : [];
     if (service === 'seedance') rows = [result?.data?.content];
-    if (service === 'kling') rows = [result];
+    if (service === 'kling' || service === 'wan') rows = [result];
     const tracks = [];
     for (const row of rows) {
         const value = row?.[spec.field];
